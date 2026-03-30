@@ -1,0 +1,45 @@
+# Entorno virtual
+venv/
+env/
+.env
+.venv/
+
+# Archivos compilados de Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Base de datos SQLite (si se usa en pruebas)
+*.sqlite3
+db.sqlite3
+
+# Archivos de migraciones (se generan con makemigrations)
+# Opcional: algunos proyectos sí los suben al repo
+# gestion/migrations/
+
+# Archivos estáticos generados
+staticfiles/
+static_root/
+
+# Archivos de configuración locales sensibles
+*.env
+local_settings.py
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+
+# Coverage reports
+htmlcov/
+.coverage
