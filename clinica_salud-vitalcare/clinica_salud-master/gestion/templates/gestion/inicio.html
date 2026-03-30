@@ -1,0 +1,82 @@
+{% extends 'gestion/base.html' %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card" style="background: linear-gradient(135deg, #0d6efd, #0dcaf0); color: white;">
+            <div class="card-body py-4">
+                <h2 class="fw-bold">👋 Bienvenido a VitalCare</h2>
+                <p class="mb-0 opacity-75">Sistema de Gestión Clínica — Administra médicos y pacientes de forma eficiente</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center py-4">
+                <div class="display-4 text-primary mb-2">👨‍⚕️</div>
+                <h1 class="display-4 fw-bold text-primary">{{ total_medicos }}</h1>
+                <p class="text-muted fs-5">Médicos Registrados</p>
+                <a href="{% url 'medico_lista' %}" class="btn btn-primary me-2">
+                    <i class="bi bi-list"></i> Ver Médicos
+                </a>
+                <a href="{% url 'medico_crear' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-plus"></i> Nuevo
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center py-4">
+                <div class="display-4 text-info mb-2">🧑‍🦽</div>
+                <h1 class="display-4 fw-bold text-info">{{ total_pacientes }}</h1>
+                <p class="text-muted fs-5">Pacientes Registrados</p>
+                <a href="{% url 'paciente_lista' %}" class="btn btn-info text-white me-2">
+                    <i class="bi bi-list"></i> Ver Pacientes
+                </a>
+                <a href="{% url 'paciente_crear' %}" class="btn btn-outline-info">
+                    <i class="bi bi-plus"></i> Nuevo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-person-plus fs-1 text-success"></i>
+                <h5 class="mt-2">Registrar Paciente</h5>
+                <p class="text-muted small">Agrega nuevos pacientes al sistema</p>
+                <a href="{% url 'paciente_crear' %}" class="btn btn-success btn-sm">Registrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge fs-1 text-primary"></i>
+                <h5 class="mt-2">Registrar Médico</h5>
+                <p class="text-muted small">Agrega nuevos médicos al sistema</p>
+                <a href="{% url 'medico_crear' %}" class="btn btn-primary btn-sm">Registrar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-gear fs-1 text-secondary"></i>
+                <h5 class="mt-2">Panel Admin</h5>
+                <p class="text-muted small">Administra el sistema completo</p>
+                <a href="/admin/" class="btn btn-secondary btn-sm">Acceder</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

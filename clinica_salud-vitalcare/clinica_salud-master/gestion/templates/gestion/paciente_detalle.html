@@ -1,0 +1,50 @@
+{% extends 'gestion/base.html' %}
+{% block titulo %}{{ paciente }}{% endblock %}
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-person text-info"></i> {{ paciente }}</h2>
+    <div class="d-flex gap-2">
+        <a href="{% url 'paciente_editar' paciente.pk %}" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a href="{% url 'paciente_eliminar' paciente.pk %}" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Eliminar
+        </a>
+        <a href="{% url 'paciente_lista' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="bi bi-info-circle"></i> Datos del Paciente</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-borderless">
+                <tr><th>Nombre:</th><td>{{ paciente.nombre }} {{ paciente.apellido }}</td></tr>
+                <tr><th>RUT:</th><td>{{ paciente.rut }}</td></tr>
+                <tr><th>Fecha Nac.:</th><td>{{ paciente.fecha_nacimiento }}</td></tr>
+                <tr><th>Teléfono:</th><td>{{ paciente.telefono }}</td></tr>
+                <tr><th>Email:</th><td>{{ paciente.email }}</td></tr>
+                <tr>
+                    <th>Médico:</th>
+                    <td>
+                        {% if paciente.medico %}
+                            <a href="{% url 'medico_detalle' paciente.medico.pk %}">
+                                <span class="badge bg-primary">{{ paciente.medico }}</span>
+                            </a>
+                        {% else %}
+                            <span class="badge bg-secondary">Sin asignar</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr><th>Registro:</th><td>{{ paciente.fecha_registro }}</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

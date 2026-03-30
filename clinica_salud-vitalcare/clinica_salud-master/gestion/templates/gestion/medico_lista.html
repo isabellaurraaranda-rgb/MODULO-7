@@ -1,0 +1,66 @@
+{% extends 'gestion/base.html' %}
+{% block titulo %}Médicos{% endblock %}
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-person-badge text-primary"></i> Médicos</h2>
+    <a href="{% url 'medico_crear' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nuevo Médico
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" class="d-flex gap-2">
+            {{ form_busqueda.busqueda }}
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search"></i> Buscar
+            </button>
+            <a href="{% url 'medico_lista' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-x"></i> Limpiar
+            </a>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Médico</th>
+                    <th>Especialidad</th>
+                    <th>Teléfono</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for medico in medicos %}
+                <tr>
+                    <td><strong>{{ medico }}</strong></td>
+                    <td><span class="badge bg-primary">{{ medico.get_especialidad_display }}</span></td>
+                    <td>{{ medico.telefono }}</td>
+                    <td>{{ medico.email }}</td>
+                    <td>
+                        <a href="{% url 'medico_detalle' medico.pk %}" class="btn btn-sm btn-info text-white">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{% url 'medico_editar' medico.pk %}" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'medico_eliminar' medico.pk %}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">No hay médicos registrados</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
